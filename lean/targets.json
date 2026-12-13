@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cdd8079cf82585752c437fa6d90caa8df59df19f1da5061267bd0708c91e20bf",
-      "source": {
-        "revision": "3ed19226efab88887322c64658e0b376a008fd97",
-        "path": "README.md",
-        "sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4",
-        "authors": [
-          "Witold Sikora",
-          "Piotr Kuc"
-        ],
-        "locator": "Section Nine, Questions, Question Nine dot Two, part a, second sentence, page fourteen.",
-        "prior_credit": "Coregliano proposed the exact-value conjecture. Sikora and Kuc posed its uniform upper-bound weakening and proved the corresponding lower bound and an upper bound with a square-root loss."
-      },
       "reading": {
         "en": {
           "statement": "Is $I(R_{2k+1})=O(4^{-k})$ as $k\\to\\infty$? Equivalently, is there an absolute constant $C>0$ such that\n$$I(R_{2k+1})\\le C\\,4^{-k}\\qquad\\text{for every integer }k\\ge 1?$$",
@@ -36,7 +23,44 @@
           "title": "Sikora 与 Kuc 关于奇阶回旋锦标赛诱导度统一上界的问题",
           "value": "结合论文已证的下界，肯定回答将确定奇阶回旋锦标赛诱导度在绝对常数因子意义下的量级。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest pattern is the directed triangle at parameter one. The positive parameter condition omits order one. The threshold is at least the pattern order, so the binomial denominator is positive even when the host and pattern orders coincide.",
+        "correspondence": {
+          "conclusion": "There is one positive real constant for all positive carousel parameters. For each fixed parameter every sufficiently large host satisfies the bound by that constant times the negative power of four, with an arbitrarily small additive error.",
+          "correspondence": "For each fixed parameter, the maximum is over finitely many relations on the labelled host. The paper proves that these maxima converge by averaging. Convergence yields the eventual upper bound with any positive tolerance. Conversely, taking the maximum and letting the host order tend to infinity, then letting the tolerance tend to zero, gives the claimed upper bound on the limit.",
+          "definitions": "Section One, subsection Three, defines the carousel by cyclic forward steps and the induced density by a normalized count of subsets. It defines inducibility by taking the limit of the maximum host density at each order with the pattern fixed.",
+          "hypotheses": "The carousel parameter is a positive integer. The host is a finite loopless tournament with at least as many vertices as the carousel. The formal statement considers positive real tolerances and admits a threshold depending on the parameter and tolerance.",
+          "reviewer": "site-review-VsZpi-XbPzsWTvt053t4ssyY5azUkGbqNTayn_nu2dM",
+          "scope": "The second sentence is the uniform upper bound separately posed by Sikora and Kuc. Corollary Six dot Five supplies the matching lower bound. The exact value conjecture, the alternating set question, the fixed size parity conjecture, and the golden ratio base question each have their own source statement.",
+          "source_statement": "The second sentence of Question Nine dot Two, part a, page fourteen, asks whether the inducibility of the odd carousel is bounded by an absolute constant times four to the negative carousel parameter."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, equivalences, binomial coefficients and the reals. The semantic comparison to inducibility uses the convergence argument in Section One, subsection Three, of the source paper.",
+        "domains": "The parameter, host order and threshold are natural numbers. The pattern vertices are residues represented by finite labels and the host vertices have arbitrary finite labels. The constant, tolerance and density are real.",
+        "evidence": {
+          "audit_sha256": "a0e131a5f869edc2b3504a3eaaab4e81203eebdbf30f0d9878943f680d15b4eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "775751244c0c755410bce372114c79fae0da2e41c8a5b3d47ed6faf2456a8e2f"
+        },
+        "nonvacuity": "For every positive parameter, all host orders above the threshold remain eligible and admit tournaments, for instance by orienting a linear order. The tolerance can be chosen arbitrarily small and the constant is shared across all parameters.",
+        "preparer": "site-publication-3ed19226efab88887322c64658e0b376a008fd97",
+        "reviewer": "site-review-VsZpi-XbPzsWTvt053t4ssyY5azUkGbqNTayn_nu2dM",
+        "source_sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4",
+        "target_digest": "cdd8079cf82585752c437fa6d90caa8df59df19f1da5061267bd0708c91e20bf"
+      },
+      "source": {
+        "authors": [
+          "Witold Sikora",
+          "Piotr Kuc"
+        ],
+        "locator": "Section Nine, Questions, Question Nine dot Two, part a, second sentence, page fourteen.",
+        "path": "README.md",
+        "prior_credit": "Coregliano proposed the exact-value conjecture. Sikora and Kuc posed its uniform upper-bound weakening and proved the corresponding lower bound and an upper bound with a square-root loss.",
+        "revision": "3ed19226efab88887322c64658e0b376a008fd97",
+        "sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4"
+      },
+      "state": "ready",
+      "target_digest": "cdd8079cf82585752c437fa6d90caa8df59df19f1da5061267bd0708c91e20bf"
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a host of zero or one vertex the distinct pair condition has no instances. Actual host sizes in the target are at least three.",
+      "clause": "tournament",
+      "conclusion": "The loop condition forbids every diagonal arc. The equivalence between a forward arc and negation of the reverse arc forces exactly one orientation for distinct vertices.",
+      "definitions": "A loopless relation with one directed arc on each unordered pair is an orientation of the complete graph.",
+      "dependencies": "The predicate uses a relation on the finite type of labels and logical operations on propositions.",
+      "hypotheses": "Only relations satisfying the tournament predicate enter the final density inequality, and every finite tournament admits a labelling by its order.",
+      "nonvacuity": "Orienting every edge from its smaller endpoint to its larger endpoint gives an admissible tournament for every host order.",
+      "quantifiers": "The first conjunct treats every vertex, and the second treats every ordered pair of distinct vertices of the labelled host.",
+      "scope_and_credit": "This is the standard tournament convention used for the finite hosts in Section One of the paper by Sikora and Kuc.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero step gives no loop. For distinct vertices the forward and backward residues are positive and sum to the odd order, so exactly one lies in the stated step interval.",
+      "clause": "carousel",
+      "conclusion": "The inclusive lower and upper step comparisons give precisely the cyclic forward arcs in the original definition.",
+      "definitions": "The modulus is twice the parameter plus one. Adding that modulus before subtracting the source label keeps the natural subtraction exact, and reduction modulo the order gives the forward residue.",
+      "dependencies": "The definition uses finite labels, natural arithmetic and remainder. The translation to the cyclic group uses the unique residue representative.",
+      "hypotheses": "Both labels lie below the positive modulus. The parameter is a natural number at least one whenever the carousel enters the target.",
+      "nonvacuity": "At parameter one the finite arc relation is the directed triangle. The same construction supplies a tournament at every larger positive parameter.",
+      "quantifiers": "For each positive parameter, a pair of residues gives an arc exactly when the forward residue is among the first positive steps through that parameter.",
+      "scope_and_credit": "The cyclic construction agrees with the definition in Section One, subsection Three, on page three of Sikora and Kuc’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality of host and pattern orders the denominator is one and the only candidate is the whole host. Smaller host orders are outside the eventual density inequality.",
+      "clause": "induced-density",
+      "conclusion": "Each inducing subset contributes one to the numerator regardless of the number of isomorphisms, and the denominator counts all subsets of the specified size.",
+      "definitions": "The candidate subsets have size twice the parameter plus one. Existence of an arc preserving and reflecting bijection identifies an induced copy. The number of qualifying subsets is divided by the binomial coefficient for that size.",
+      "dependencies": "Mathlib supplies the finite powerset, subset cardinality, bijections, the natural binomial coefficient and real coercion for the quotient.",
+      "hypotheses": "The qualifying test uses the induced restriction of the host arc relation. Whenever the target uses the quotient the host order is at least the subset size.",
+      "nonvacuity": "The carousel itself is an eligible host at the pattern order and its whole vertex set is counted. Adjoining vertices gives inducing subsets at larger orders as well.",
+      "quantifiers": "The filter runs over every subset of the host vertex set. The existential bijection and its arc comparison concern all pairs of vertices of the carousel.",
+      "scope_and_credit": "The normalization follows the definition of induced density on page two in Section One, subsection Three, of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing the threshold to at least the pattern order keeps convergence unchanged and keeps the density denominator positive.",
+      "clause": "limiting-maximum",
+      "conclusion": "Convergence of the maxima gives the eventual inequality from the limiting upper bound. The eventual inequality bounds those maxima, so taking the limit and then arbitrarily small tolerances recovers the limiting upper bound.",
+      "definitions": "Inducibility is the limit of the per order maximum of the induced subset density with the pattern held fixed.",
+      "dependencies": "The paper gives convergence by averaging over one vertex deletions for the fixed pattern. The argument uses ordinary real limits of bounded nonincreasing maxima.",
+      "hypotheses": "The threshold enforces that the host can contain the pattern. Finitely many labelled tournaments and the existence of at least one host ensure a maximum at each eligible order.",
+      "nonvacuity": "Hosts exist at every sufficiently large order. The threshold still leaves an unbounded set of orders and the tolerance can approach zero.",
+      "quantifiers": "After fixing the carousel parameter, each positive tolerance permits a threshold. The inequality then holds at every host order above it and for every tournament relation at each order.",
+      "scope_and_credit": "The limit and maximization follow the definitions by Sikora and Kuc in Section One, subsection Three, on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite exceptional positive parameters do not affect the existence of a constant, since each has a positive power of one quarter and a finite density.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The conclusion places the limiting densities at or below the shared bound. The additive error is arbitrarily small and so does not change the limiting upper bound.",
+      "definitions": "The real power of one quarter with natural exponent equals four to the negative parameter. Inducibility is a number between zero and one by the induced subset normalization.",
+      "dependencies": "The equivalent formulation uses the normalized density and convergence already supplied by Section One, subsection Three, together with finite enlargement of a constant.",
+      "hypotheses": "The statement concerns every positive parameter. The paper’s asymptotic bound, if true eventually, extends to all positive parameters by enlarging the constant to cover the finitely many earlier ratios.",
+      "nonvacuity": "Allowing the threshold to depend on the fixed parameter and tolerance leaves the common constant constrained by all carousel orders. The lower bound in the paper implies every valid constant is at least one.",
+      "quantifiers": "One positive real constant is chosen before the universal positive integer parameter. Only the host order threshold may vary with the carousel parameter and positive tolerance.",
+      "scope_and_credit": "Sikora and Kuc explicitly ask this weakening in the second sentence of Question Nine dot Two, part a. The first sentence credits the exact value conjecture to Coregliano.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "775751244c0c755410bce372114c79fae0da2e41c8a5b3d47ed6faf2456a8e2f",
+  "repository": "lean4human/L4H-20261213-082358-CE5C-OddCarouselInducibilityHasUniformBound",
+  "reviewer_operation": "site-review-VsZpi-XbPzsWTvt053t4ssyY5azUkGbqNTayn_nu2dM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire second sentence of Question Nine dot Two, part a, is addressed, including the specified odd carousel family, the positive integer parameter, the fixed pattern limiting maximum, and the single constant in the upper bound at the scale of the negative powers of four. The paper’s fixed pattern convergence converts the limiting maximum into the eventual error formulation in both directions. The asymptotic and all positive integer versions are equivalent by a finite enlargement of the constant. The neighbouring exact value sentence and the other questions have their own obligations and source coordinates.",
+  "source_digest": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4",
+  "target_id": "proposition"
+}

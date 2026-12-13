@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A tournament is an orientation of a complete graph.",
+      "id": "tournament",
+      "lean_fragment": "def SikoraKucCarousel.isTournament {n : ℕ} (arc : Fin n → Fin n → Prop) : Prop :=\n  (∀ u, ¬ arc u u) ∧\n    ∀ u v, u ≠ v → (arc u v ↔ ¬ arc v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 1$, the carousel $R_{2k+1}$ has vertex set $\\mathbb{Z}/(2k+1)\\mathbb{Z}$ and arcs $x\\to x+j$ for $1\\le j\\le k$.",
+      "id": "carousel",
+      "lean_fragment": "def SikoraKucCarousel.arc (k : ℕ) (u v : Fin (2 * k + 1)) : Prop :=\n  let step := (v.val + (2 * k + 1) - u.val) % (2 * k + 1)\n  1 ≤ step ∧ step ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tournament $H$ on $\\ell$ vertices and a tournament $T$ on $n\\ge\\ell$ vertices, put\n$$p(H;T)=\\frac{\\#\\{S\\subseteq V(T): |S|=\\ell,\\ T[S]\\cong H\\}}{\\binom{n}{\\ell}},\\qquad\nI(H)=\\lim_{n\\to\\infty}\\max_{|V(T)|=n}p(H;T).$$\nThe induced subtournament $T[S]$ has all arcs of $T$ between vertices of $S$. The maximum in the definition of $I(H)$ is over all tournaments of order $n$, and the limit is taken with $H$ fixed.",
+      "id": "induced-density",
+      "lean_fragment": "noncomputable def SikoraKucCarousel.inducedDensity (k n : ℕ)\n    (arc : Fin n → Fin n → Prop) : ℝ := by\n  classical\n  let copies := (Finset.univ : Finset (Fin n)).powerset.filter fun vertices =>\n    vertices.card = 2 * k + 1 ∧\n      ∃ label : Fin (2 * k + 1) ≃ {v : Fin n // v ∈ vertices},\n        ∀ u v, SikoraKucCarousel.arc k u v ↔ arc (label u).val (label v).val\n  exact (copies.card : ℝ) / (Nat.choose n (2 * k + 1) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tournament $H$ on $\\ell$ vertices and a tournament $T$ on $n\\ge\\ell$ vertices, put\n$$p(H;T)=\\frac{\\#\\{S\\subseteq V(T): |S|=\\ell,\\ T[S]\\cong H\\}}{\\binom{n}{\\ell}},\\qquad\nI(H)=\\lim_{n\\to\\infty}\\max_{|V(T)|=n}p(H;T).$$\nThe induced subtournament $T[S]$ has all arcs of $T$ between vertices of $S$. The maximum in the definition of $I(H)$ is over all tournaments of order $n$, and the limit is taken with $H$ fixed.",
+      "id": "limiting-maximum",
+      "lean_fragment": "      ∀ ε : ℝ, 0 < ε →\n        ∃ N : ℕ, 2 * k + 1 ≤ N ∧\n          ∀ n : ℕ, N ≤ n →\n            ∀ arc : Fin n → Fin n → Prop, SikoraKucCarousel.isTournament arc →\n              SikoraKucCarousel.inducedDensity k n arc ≤ C * (1 / 4 : ℝ) ^ k + ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $I(R_{2k+1})=O(4^{-k})$ as $k\\to\\infty$? Equivalently, is there an absolute constant $C>0$ such that\n$$I(R_{2k+1})\\le C\\,4^{-k}\\qquad\\text{for every integer }k\\ge 1?$$",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ k : ℕ, 1 ≤ k →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N : ℕ, 2 * k + 1 ≤ N ∧\n          ∀ n : ℕ, N ≤ n →\n            ∀ arc : Fin n → Fin n → Prop, SikoraKucCarousel.isTournament arc →\n              SikoraKucCarousel.inducedDensity k n arc ≤ C * (1 / 4 : ℝ) ^ k + ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ed19226efab88887322c64658e0b376a008fd97",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses limiting extremal density by an eventual bound for every sufficiently large host tournament. It counts each inducing vertex set once and uses one positive constant for all odd carousel orders at least three.",
+      "credit": "Witold Sikora and Piotr Kuc posed the uniform upper bound question in the second sentence of part a of Question Nine dot Two. Their paper gives the lower bound and an upper bound with a square root factor. L. N. Coregliano posed the exact value conjecture recalled in the first sentence.",
+      "motivation": "The lower bound from circular tournaments has the desired exponential scale. The published upper bound has an extra factor that grows like the square root of half the carousel order. A uniform bound would determine the scale up to absolute constant factors.",
+      "statement": "Is $I(R_{2k+1})=O(4^{-k})$ as $k\\to\\infty$? Equivalently, is there an absolute constant $C>0$ such that\n$$I(R_{2k+1})\\le C\\,4^{-k}\\qquad\\text{for every integer }k\\ge 1?$$",
+      "title": "Sikora and Kuc’s question on a uniform bound for odd carousel inducibility"
+    },
+    "zh": {
+      "contribution": "形式化用对所有充分大的宿主锦标赛成立的误差界表达极限。每个诱导出回旋的顶点子集只计一次，同一个正实常数适用于所有至少三阶的奇阶回旋。",
+      "credit": "Witold Sikora 和 Piotr Kuc 在问题九点二第一小问第二句提出统一上界，并在同一论文中给出下界和带平方根因子的上界。第一句转述L. N. Coregliano 的精确值猜想。",
+      "motivation": "论文利用圆周锦标赛给出了所问指数尺度上的下界。已知上界另含一个随回旋阶数平方根增长的因子。统一上界一旦成立，结合下界即可把诱导度确定到绝对常数因子。",
+      "statement": "当 $k\\to\\infty$ 时，是否有 $I(R_{2k+1})=O(4^{-k})$？等价地，是否存在绝对常数 $C>0$，使得\n$$I(R_{2k+1})\\le C\\,4^{-k}$$\n对每个整数 $k\\ge 1$ 都成立？",
+      "title": "Sikora 与 Kuc 关于奇阶回旋锦标赛诱导度统一上界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082358-CE5C-OddCarouselInducibilityHasUniformBound",
+  "review_scope": {
+    "boundary_cases": "The smallest pattern is the directed triangle at parameter one. The positive parameter condition omits order one. The threshold is at least the pattern order, so the binomial denominator is positive even when the host and pattern orders coincide.",
+    "correspondence": {
+      "conclusion": "There is one positive real constant for all positive carousel parameters. For each fixed parameter every sufficiently large host satisfies the bound by that constant times the negative power of four, with an arbitrarily small additive error.",
+      "correspondence": "For each fixed parameter, the maximum is over finitely many relations on the labelled host. The paper proves that these maxima converge by averaging. Convergence yields the eventual upper bound with any positive tolerance. Conversely, taking the maximum and letting the host order tend to infinity, then letting the tolerance tend to zero, gives the claimed upper bound on the limit.",
+      "definitions": "Section One, subsection Three, defines the carousel by cyclic forward steps and the induced density by a normalized count of subsets. It defines inducibility by taking the limit of the maximum host density at each order with the pattern fixed.",
+      "hypotheses": "The carousel parameter is a positive integer. The host is a finite loopless tournament with at least as many vertices as the carousel. The formal statement considers positive real tolerances and admits a threshold depending on the parameter and tolerance.",
+      "reviewer": "site-review-VsZpi-XbPzsWTvt053t4ssyY5azUkGbqNTayn_nu2dM",
+      "scope": "The second sentence is the uniform upper bound separately posed by Sikora and Kuc. Corollary Six dot Five supplies the matching lower bound. The exact value conjecture, the alternating set question, the fixed size parity conjecture, and the golden ratio base question each have their own source statement.",
+      "source_statement": "The second sentence of Question Nine dot Two, part a, page fourteen, asks whether the inducibility of the odd carousel is bounded by an absolute constant times four to the negative carousel parameter."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, equivalences, binomial coefficients and the reals. The semantic comparison to inducibility uses the convergence argument in Section One, subsection Three, of the source paper.",
+    "domains": "The parameter, host order and threshold are natural numbers. The pattern vertices are residues represented by finite labels and the host vertices have arbitrary finite labels. The constant, tolerance and density are real.",
+    "nonvacuity": "For every positive parameter, all host orders above the threshold remain eligible and admit tournaments, for instance by orienting a linear order. The tolerance can be chosen arbitrarily small and the constant is shared across all parameters.",
+    "preparer": "site-publication-3ed19226efab88887322c64658e0b376a008fd97",
+    "reviewer": "site-review-VsZpi-XbPzsWTvt053t4ssyY5azUkGbqNTayn_nu2dM",
+    "source_sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4",
+    "target_digest": "cdd8079cf82585752c437fa6d90caa8df59df19f1da5061267bd0708c91e20bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Sikora",
+      "Piotr Kuc"
+    ],
+    "locator": "Section Nine, Questions, Question Nine dot Two, part a, second sentence, page fourteen.",
+    "path": "README.md",
+    "prior_credit": "Coregliano proposed the exact-value conjecture. Sikora and Kuc posed its uniform upper-bound weakening and proved the corresponding lower bound and an upper bound with a square-root loss.",
+    "revision": "3ed19226efab88887322c64658e0b376a008fd97",
+    "sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4"
+  },
+  "source_digest": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4",
+  "sources": {
+    "README.md": {
+      "sha256": "64ab85ed84086c8b54a3549934acf98ed6afa909796110809451533a6747f0a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The carousel arc follows one of the first k forward steps around the cycle. -/\ndef SikoraKucCarousel.arc (k : ℕ) (u v : Fin (2 * k + 1)) : Prop :=\n  let step := (v.val + (2 * k + 1) - u.val) % (2 * k + 1)\n  1 ≤ step ∧ step ≤ k\n\n/-- A tournament is a loopless orientation of the complete graph. -/\ndef SikoraKucCarousel.isTournament {n : ℕ} (arc : Fin n → Fin n → Prop) : Prop :=\n  (∀ u, ¬ arc u u) ∧\n    ∀ u v, u ≠ v → (arc u v ↔ ¬ arc v u)\n\n/-- The proportion of vertex subsets of size 2 * k + 1 inducing the carousel. -/\nnoncomputable def SikoraKucCarousel.inducedDensity (k n : ℕ)\n    (arc : Fin n → Fin n → Prop) : ℝ := by\n  classical\n  let copies := (Finset.univ : Finset (Fin n)).powerset.filter fun vertices =>\n    vertices.card = 2 * k + 1 ∧\n      ∃ label : Fin (2 * k + 1) ≃ {v : Fin n // v ∈ vertices},\n        ∀ u v, SikoraKucCarousel.arc k u v ↔ arc (label u).val (label v).val\n  exact (copies.card : ℝ) / (Nat.choose n (2 * k + 1) : ℝ)\n\n/-- A uniform bound on the limiting maximum densities, in epsilon form. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ k : ℕ, 1 ≤ k →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N : ℕ, 2 * k + 1 ≤ N ∧\n          ∀ n : ℕ, N ≤ n →\n            ∀ arc : Fin n → Fin n → Prop, SikoraKucCarousel.isTournament arc →\n              SikoraKucCarousel.inducedDensity k n arc ≤ C * (1 / 4 : ℝ) ^ k + ε\n",
+    "state": "preparing",
+    "target_digest": "cdd8079cf82585752c437fa6d90caa8df59df19f1da5061267bd0708c91e20bf"
+  },
+  "target_id": "proposition"
+}
